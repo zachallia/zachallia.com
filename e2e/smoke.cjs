@@ -71,8 +71,8 @@ const SHOTS = process.env.SHOTS
     await page.keyboard.press('Escape')
     await page.getByRole('dialog').waitFor({ state: 'detached', timeout: 3000 })
     assert.doesNotMatch(page.url(), /\?p=/)
-    await page.getByRole('link', { name: /Next\s*People/ }).click()
-    await page.waitForURL(/\/animals$/)
+    await page.getByRole('link', { name: /Next\s*Scotland/ }).click()
+    await page.waitForURL(/\/scotland$/)
   })
 
   await run('deep link + 404', { width: 1280, height: 800 }, async (page) => {

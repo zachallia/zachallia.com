@@ -9,7 +9,7 @@ const pub = resolve(process.cwd(), 'public')
 describe('gallery data', () => {
   it('has the curated sets in story order', () => {
     expect(galleries.map((g) => g.slug)).toEqual([
-      'scotland', 'japan', 'animals', 'portraits', 'istria', 'jordan', 'tour',
+      'animals', 'portraits', 'japan', 'scotland', 'istria', 'jordan', 'tour',
     ])
     expect(galleries.reduce((s, g) => s + g.photos.length, 0)).toBe(55)
   })
@@ -39,7 +39,7 @@ describe('gallery data', () => {
   })
 
   it('wraps neighbors around the ends', () => {
-    expect(neighbors('scotland').prev.slug).toBe('tour')
-    expect(neighbors('tour').next.slug).toBe('scotland')
+    expect(neighbors('animals').prev.slug).toBe('tour')
+    expect(neighbors('tour').next.slug).toBe('animals')
   })
 })
