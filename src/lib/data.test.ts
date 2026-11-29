@@ -11,7 +11,7 @@ describe('gallery data', () => {
     expect(galleries.map((g) => g.slug)).toEqual([
       'scotland', 'japan', 'animals', 'portraits', 'istria', 'jordan', 'tour',
     ])
-    expect(galleries.reduce((s, g) => s + g.photos.length, 0)).toBe(59)
+    expect(galleries.reduce((s, g) => s + g.photos.length, 0)).toBe(55)
   })
 
   it('has every image file on disk at every width', () => {

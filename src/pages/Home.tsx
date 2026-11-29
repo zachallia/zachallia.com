@@ -4,17 +4,6 @@ import { Hero } from '../components/Hero'
 import { COLLECTIVE_URL, coverOf, galleries } from '../lib/data'
 import { LINKEDIN, SOCIAL } from '../lib/social'
 
-const AMAZON_TAG = 'zachallia-20'
-
-function Kit({ q, children }: { q: string; children: React.ReactNode }) {
-  const href = `https://www.amazon.com/s?k=${encodeURIComponent(q)}&tag=${AMAZON_TAG}`
-  return (
-    <a href={href} target="_blank" rel="sponsored noopener noreferrer" className="text-ink underline decoration-1 underline-offset-4">
-      {children}
-    </a>
-  )
-}
-
 export function Home() {
   return (
     <>
@@ -82,11 +71,7 @@ export function Home() {
               </a>
               .
             </p>
-            <p>
-              Shot mostly on a Sony <Kit q="Sony a7R III">a7R III</Kit> and <Kit q="Sony a9">a9</Kit>, usually with a{' '}
-              <Kit q="Sigma 24mm f/1.4 DG HSM Art Sony E">Sigma 24mm f/1.4</Kit>.
-            </p>
-            <p className="text-sm">As an Amazon Associate I earn from qualifying purchases.</p>
+            <p>Shot mostly on a Sony a7R III and a9, usually with a Sigma 24mm f/1.4.</p>
           </div>
         </div>
       </section>

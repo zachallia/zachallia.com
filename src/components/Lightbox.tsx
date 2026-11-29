@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { LICENSING_ENABLED } from '../lib/config'
 import { type Photo, src, srcSet } from '../lib/data'
 
 type Props = { photos: Photo[]; initial: number; title: string; onChange: (i: number) => void; onClose: () => void }
@@ -98,6 +100,13 @@ export function Lightbox({ photos, initial, title, onChange, onClose }: Props) {
           <span className="hidden text-2xl text-paper/60 sm:inline">→</span>
         </button>
       </div>
+      {LICENSING_ENABLED && (
+        <div className="flex justify-center px-4 pb-4 text-[13px] sm:pb-5">
+          <Link to={`/license?photo=${p.id}`} onClick={() => (closed.current = true)} className="text-paper/60 underline-offset-4 hover:text-paper hover:underline">
+            License this photo
+          </Link>
+        </div>
+      )}
     </div>
   )
 }

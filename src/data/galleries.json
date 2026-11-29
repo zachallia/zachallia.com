@@ -11,12 +11,6 @@
    "title": "Scotland",
    "photos": [
     {
-     "id": "scotland-14",
-     "w": 2500,
-     "h": 3126,
-     "color": "#b1adab"
-    },
-    {
      "id": "scotland-03",
      "w": 2500,
      "h": 1667,
@@ -139,12 +133,6 @@
      "color": "#8d9296"
     },
     {
-     "id": "animals-12",
-     "w": 2500,
-     "h": 3126,
-     "color": "#959ea4"
-    },
-    {
      "id": "animals-20",
      "w": 2500,
      "h": 1786,
@@ -211,18 +199,6 @@
    "slug": "portraits",
    "title": "Portraits",
    "photos": [
-    {
-     "id": "portraits-04",
-     "w": 2500,
-     "h": 3126,
-     "color": "#aab8b5"
-    },
-    {
-     "id": "peerspace-01",
-     "w": 2500,
-     "h": 3126,
-     "color": "#828386"
-    },
     {
      "id": "peerspace-03",
      "w": 2500,

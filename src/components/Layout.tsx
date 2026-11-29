@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { LICENSING_ENABLED } from '../lib/config'
 import { SOCIAL } from '../lib/social'
 
 export function Layout() {
@@ -34,6 +35,11 @@ export function Layout() {
         <div className="mx-auto flex max-w-[1600px] flex-col gap-3 px-4 py-8 text-[13px] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>© Zach Allia. All photographs are mine; please ask before using them.</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-1">
+            {LICENSING_ENABLED && (
+              <li>
+                <Link to="/license" className="hover:text-ink">Licensing</Link>
+              </li>
+            )}
             {SOCIAL.map((s) => (
               <li key={s.href}>
                 <a href={s.href} target="_blank" rel="noreferrer" className="hover:text-ink">{s.label}</a>
