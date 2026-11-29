@@ -2,7 +2,7 @@ import raw from '../data/galleries.json'
 
 export type Photo = { id: string; w: number; h: number; color: string }
 export type Group = 'portfolio' | 'clients'
-export type Gallery = { slug: string; title: string; group: Group; photos: Photo[] }
+export type Gallery = { slug: string; title: string; group: Group; cover: string; photos: Photo[] }
 
 export const hero = raw.hero as Photo
 export const galleries = raw.galleries as Gallery[]
@@ -22,6 +22,10 @@ export function srcSet(p: Photo) {
   return WIDTHS.filter((w, i) => i === 0 || w <= p.w + 1)
     .map((w) => `${src(p.id, w)} ${Math.min(w, p.w)}w`)
     .join(', ')
+}
+
+export function coverOf(g: Gallery) {
+  return g.photos.find((p) => p.id === g.cover) ?? g.photos[0]
 }
 
 export function findGallery(slug: string | undefined) {

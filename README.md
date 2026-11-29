@@ -14,4 +14,4 @@ npm run build && npx vite preview --port 4173 &
 npm run e2e       # browser smoke test against the preview server (uses the global playwright)
 ```
 
-To reorder galleries or change a cover, edit `galleries.json` (the first photo in a gallery is its cover).
+To reorder sets or photos, edit `galleries.json`: array order is display order, and `cover` picks the index thumbnail.

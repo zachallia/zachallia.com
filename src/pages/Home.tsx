@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Img } from '../components/Img'
-import { galleries, groups, hero } from '../lib/data'
+import { coverOf, galleries, groups, hero } from '../lib/data'
 
 export function Home() {
   return (
@@ -31,7 +31,7 @@ export function Home() {
             <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4 sm:gap-x-6">
               {list.map((g) => {
                 const n = galleries.indexOf(g) + 1
-                const cover = g.photos[0]
+                const cover = coverOf(g)
                 return (
                   <li key={g.slug}>
                     <Link to={`/${g.slug}`} className="group block" aria-label={`${g.title}, ${g.photos.length} photographs`}>
