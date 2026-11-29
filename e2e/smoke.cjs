@@ -49,18 +49,22 @@ const SHOTS = process.env.SHOTS
   })
 
   await run('share tags + sitemap', { width: 800, height: 600 }, async (page) => {
-    for (const [path, title, img] of [['/', 'Zach Allia, Photographs', 'home'], ['/japan', 'Japan, Zach Allia', 'japan'], ['/tour', 'On Tour with Mike Posner, Zach Allia', 'tour']]) {
+    for (const [path, title, img] of [['/', 'Zach Allia, Photographs', 'home'], ['/japan/', 'Japan, Zach Allia', 'japan'], ['/tour/', 'On Tour with Mike Posner, Zach Allia', 'tour']]) {
       const res = await page.request.get(BASE + path, { maxRedirects: 0 })
       assert.equal(res.status(), 200, `${path} status`)
       const html = await res.text()
       assert.ok(html.includes(`<title>${title}</title>`), `${path} title`)
       assert.ok(html.includes(`property="og:image" content="https://zachallia.com/og/${img}.jpg"`), `${path} og:image`)
+      assert.ok(html.includes(`rel="canonical" href="https://zachallia.com${path}"`), `${path} canonical`)
       const og = await page.request.get(`${BASE}/og/${img}.jpg`)
       assert.equal(og.headers()['content-type'], 'image/jpeg', `${img}.jpg type`)
     }
     const sm = await (await page.request.get(BASE + '/sitemap.xml')).text()
     assert.equal((sm.match(/<url>/g) || []).length, 8)
-    assert.ok(sm.includes('<loc>https://zachallia.com/japan</loc>'))
+    // in-site set links use the prerendered path
+    await page.goto(BASE + '/', { waitUntil: 'load' })
+    assert.equal(await page.locator('#work a').first().getAttribute('href'), '/animals/')
+    assert.ok(sm.includes('<loc>https://zachallia.com/japan/</loc>'))
     assert.match(await (await page.request.get(BASE + '/robots.txt')).text(), /Sitemap: https:\/\/zachallia\.com\/sitemap\.xml/)
   })
 
@@ -88,7 +92,7 @@ const SHOTS = process.env.SHOTS
     await page.getByRole('dialog').waitFor({ state: 'detached', timeout: 3000 })
     assert.doesNotMatch(page.url(), /\?p=/)
     await page.getByRole('link', { name: /Next\s*Scotland/ }).click()
-    await page.waitForURL(/\/scotland$/)
+    await page.waitForURL(/\/scotland\/$/)
   })
 
   await run('deep link + 404', { width: 1280, height: 800 }, async (page) => {

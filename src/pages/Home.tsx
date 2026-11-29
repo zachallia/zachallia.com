@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Img } from '../components/Img'
 import { Hero } from '../components/Hero'
-import { COLLECTIVE_URL, coverOf, galleries } from '../lib/data'
+import { COLLECTIVE_URL, coverOf, galleries, setPath } from '../lib/data'
 import { LINKEDIN, SOCIAL } from '../lib/social'
 
 export function Home() {
@@ -31,7 +31,7 @@ export function Home() {
         <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 sm:gap-x-6">
           {galleries.map((g, i) => (
             <li key={g.slug}>
-              <Link to={`/${g.slug}`} className="group block" aria-label={`${g.title}, ${g.photos.length} photographs`}>
+              <Link to={setPath(g.slug)} className="group block" aria-label={`${g.title}, ${g.photos.length} photographs`}>
                 <div className="aspect-[4/5] overflow-hidden">
                   <Img
                     photo={coverOf(g)}

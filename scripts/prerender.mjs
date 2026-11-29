@@ -35,7 +35,7 @@ function withFallback(html, body) {
   return html.replace('<div id="root"></div>', `<div id="root"></div><noscript>${body}</noscript>`)
 }
 
-const nav = galleries.map((g) => `<li><a href="/${g.slug}">${esc(g.title)}</a></li>`).join('')
+const nav = galleries.map((g) => `<li><a href="/${g.slug}/">${esc(g.title)}</a></li>`).join('')
 
 // home
 writeFileSync(
@@ -48,15 +48,14 @@ for (const g of galleries) {
   const meta = {
     title: `${name}, Zach Allia`,
     description: `${name}: ${g.photos.length} photographs by Zach Allia, from an archive of people, places, and puppies.`,
-    url: `${SITE}/${g.slug}`,
+    url: `${SITE}/${g.slug}/`,
     image: `${SITE}/og/${g.slug}.jpg`,
   }
   const imgs = g.photos
     .map((p, i) => `<img src="/photos/${p.id}-1600.webp" width="${p.w}" height="${p.h}" alt="${esc(g.title)}, photograph ${i + 1}" loading="lazy">`)
     .join('')
   const html = withFallback(setMeta(template, meta), `<h1>${esc(name)}</h1>${imgs}<ul>${nav}</ul>`)
-  // hosts differ on how /slug resolves, so write both forms
-  writeFileSync(join(DIST, `${g.slug}.html`), html)
+  // served at /slug/ (Render maps directories to index.html; /slug alone hits the SPA rewrite)
   mkdirSync(join(DIST, g.slug), { recursive: true })
   writeFileSync(join(DIST, g.slug, 'index.html'), html)
 }
@@ -67,7 +66,7 @@ const urls = [
   `<url><loc>${SITE}/</loc><lastmod>${today}</lastmod></url>`,
   ...galleries.map(
     (g) =>
-      `<url><loc>${SITE}/${g.slug}</loc><lastmod>${today}</lastmod>${g.photos
+      `<url><loc>${SITE}/${g.slug}/</loc><lastmod>${today}</lastmod>${g.photos
         .map((p) => `<image:image><image:loc>${SITE}/photos/${p.id}-2400.webp</image:loc></image:image>`)
         .join('')}</url>`,
   ),

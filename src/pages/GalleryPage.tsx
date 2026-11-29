@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { Img } from '../components/Img'
 import { Lightbox } from '../components/Lightbox'
-import { findGallery, neighbors } from '../lib/data'
+import { findGallery, neighbors, setPath } from '../lib/data'
 import { justify } from '../lib/justify'
 import { NotFound } from './NotFound'
 
@@ -82,11 +82,11 @@ export function GalleryPage() {
       </div>
 
       <nav className="mt-16 grid grid-cols-2 border-t border-ink py-6 sm:mt-24">
-        <Link to={`/${prev.slug}`} className="group">
+        <Link to={setPath(prev.slug)} className="group">
           <span className="block text-[12px] uppercase tracking-[0.14em] text-muted">Previous</span>
           <span className="font-serif text-3xl group-hover:italic sm:text-4xl">{prev.title}</span>
         </Link>
-        <Link to={`/${next.slug}`} className="group text-right">
+        <Link to={setPath(next.slug)} className="group text-right">
           <span className="block text-[12px] uppercase tracking-[0.14em] text-muted">Next</span>
           <span className="font-serif text-3xl group-hover:italic sm:text-4xl">{next.title}</span>
         </Link>

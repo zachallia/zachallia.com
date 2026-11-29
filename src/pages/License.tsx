@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Turnstile } from '../components/Turnstile'
 import { FORMSPREE_ID, LICENSING_ENABLED, TURNSTILE_SITE_KEY } from '../lib/config'
-import { galleries, src } from '../lib/data'
+import { galleries, src, setPath } from '../lib/data'
 import { NotFound } from './NotFound'
 
 const USES = ['Editorial', 'Commercial / advertising', 'Personal / print', 'Something else']
@@ -43,7 +43,7 @@ export function License() {
       organization: String(form.get('organization') ?? '').trim(),
       use: String(form.get('use') ?? ''),
       message: String(form.get('message') ?? '').trim(),
-      photo: found ? `${found.gallery.title} #${found.n} (${found.photo.id}) https://zachallia.com/${found.gallery.slug}?p=${found.n}` : 'not specified',
+      photo: found ? `${found.gallery.title} #${found.n} (${found.photo.id}) https://zachallia.com${setPath(found.gallery.slug)}?p=${found.n}` : 'not specified',
       _subject: found ? `Licensing: ${found.gallery.title} #${found.n}` : 'Licensing inquiry',
       _replyto: String(form.get('email') ?? '').trim(),
       'cf-turnstile-response': token,
@@ -78,7 +78,7 @@ export function License() {
           <figure className="mt-8 max-w-md">
             <img src={src(found.photo.id, 800)} alt="" className="w-full" style={{ backgroundColor: found.photo.color }} />
             <figcaption className="mt-2 text-[13px] text-muted">
-              <Link to={`/${found.gallery.slug}?p=${found.n}`} className="underline underline-offset-4">
+              <Link to={`${setPath(found.gallery.slug)}?p=${found.n}`} className="underline underline-offset-4">
                 {found.gallery.title}, #{found.n}
               </Link>
             </figcaption>

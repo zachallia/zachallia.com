@@ -24,6 +24,11 @@ export function coverOf(g: Gallery) {
   return g.photos.find((p) => p.id === g.cover) ?? g.photos[0]
 }
 
+/** canonical path for a set; the trailing slash lets the host serve its prerendered page */
+export function setPath(slug: string) {
+  return `/${slug}/`
+}
+
 export function findGallery(slug: string | undefined) {
   return galleries.find((g) => g.slug === slug)
 }
