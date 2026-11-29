@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Img } from '../components/Img'
-import { coverOf, galleries, groups, hero } from '../lib/data'
+import { COLLECTIVE_URL, coverOf, galleries, hero } from '../lib/data'
 
 export function Home() {
   return (
@@ -14,48 +14,56 @@ export function Home() {
             People, places, <em>&amp; puppies.</em>
           </h1>
           <p className="max-w-md self-end text-[15px] leading-relaxed text-muted sm:col-span-4 sm:col-start-9">
-            An archive of photographs I made before putting the camera down: travel, portraits, weddings,
-            a lot of dogs, and shoots for Mike Posner, Airbnb, and Peerspace.
+            An archive of photographs from before I put the camera down.
           </p>
         </div>
       </section>
 
-      {groups.map((grp) => {
-        const list = galleries.filter((g) => g.group === grp.key)
-        return (
-          <section key={grp.key} id={grp.key} className="mx-auto max-w-[1600px] scroll-mt-20 px-4 pb-16 sm:px-8 sm:pb-24">
-            <div className="mb-6 flex items-baseline justify-between border-t border-ink pt-3">
-              <h2 className="text-[13px] font-medium uppercase tracking-[0.14em]">{grp.label}</h2>
-              <span className="text-[13px] text-muted">{list.length} sets</span>
-            </div>
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4 sm:gap-x-6">
-              {list.map((g) => {
-                const n = galleries.indexOf(g) + 1
-                const cover = coverOf(g)
-                return (
-                  <li key={g.slug}>
-                    <Link to={`/${g.slug}`} className="group block" aria-label={`${g.title}, ${g.photos.length} photographs`}>
-                      <div className="aspect-[4/5] overflow-hidden">
-                        <Img
-                          photo={cover}
-                          alt=""
-                          sizes="(min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw"
-                          className="transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
-                        />
-                      </div>
-                      <div className="mt-3 flex items-baseline gap-3">
-                        <span className="w-6 text-[12px] tabular-nums text-muted">{String(n).padStart(2, '0')}</span>
-                        <span className="font-serif text-2xl leading-none group-hover:italic">{g.title}</span>
-                        <span className="ml-auto text-[12px] tabular-nums text-muted">{g.photos.length}</span>
-                      </div>
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
-          </section>
-        )
-      })}
+      <section id="work" className="mx-auto max-w-[1600px] scroll-mt-20 px-4 pb-16 sm:px-8 sm:pb-24">
+        <div className="mb-6 flex items-baseline justify-between border-t border-ink pt-3">
+          <h2 className="text-[13px] font-medium uppercase tracking-[0.14em]">Work</h2>
+          <span className="text-[13px] text-muted">{galleries.length} sets</span>
+        </div>
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 sm:gap-x-6">
+          {galleries.map((g, i) => (
+            <li key={g.slug}>
+              <Link to={`/${g.slug}`} className="group block" aria-label={`${g.title}, ${g.photos.length} photographs`}>
+                <div className="aspect-[4/5] overflow-hidden">
+                  <Img
+                    photo={coverOf(g)}
+                    alt=""
+                    sizes="(min-width:768px) 33vw, 50vw"
+                    className="transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="mt-3 flex items-baseline gap-3">
+                  <span className="w-6 text-[12px] tabular-nums text-muted">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="font-serif text-2xl leading-none group-hover:italic">{g.title}</span>
+                  <span className="ml-auto text-[12px] tabular-nums text-muted">{g.photos.length}</span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="about" className="mx-auto max-w-[1600px] scroll-mt-20 px-4 pb-20 sm:px-8 sm:pb-32">
+        <div className="mb-8 border-t border-ink pt-3">
+          <h2 className="text-[13px] font-medium uppercase tracking-[0.14em]">About</h2>
+        </div>
+        <div className="grid gap-8 sm:grid-cols-12">
+          <p className="font-serif text-3xl leading-tight sm:col-span-8 sm:text-5xl">
+            I was an inaugural member of Sony’s{' '}
+            <a href={COLLECTIVE_URL} target="_blank" rel="noreferrer" className="italic underline decoration-1 underline-offset-[6px] hover:decoration-2">
+              α Imaging Collective
+            </a>{' '}
+            in 2016, worked with hundreds of clients, and made a lot of friends along the way.
+          </p>
+          <p className="self-end text-[15px] leading-relaxed text-muted sm:col-span-3 sm:col-start-10">
+            I don’t shoot anymore. These are the ones I still like.
+          </p>
+        </div>
+      </section>
     </>
   )
 }

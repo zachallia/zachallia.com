@@ -8,10 +8,9 @@ const pub = resolve(process.cwd(), 'public')
 describe('gallery data', () => {
   it('has the curated sets in story order', () => {
     expect(galleries.map((g) => g.slug)).toEqual([
-      'scotland', 'japan', 'animals', 'portraits', 'istria', 'bali', 'jordan', 'wedding',
-      'mikeposner', 'peerspace', 'airbnb',
+      'scotland', 'japan', 'animals', 'portraits', 'istria', 'bali', 'jordan', 'wedding', 'tour',
     ])
-    expect(galleries.reduce((s, g) => s + g.photos.length, 0)).toBe(84)
+    expect(galleries.reduce((s, g) => s + g.photos.length, 0)).toBe(72)
   })
 
   it('has every image file on disk at every width', () => {
@@ -31,7 +30,7 @@ describe('gallery data', () => {
   })
 
   it('wraps neighbors around the ends', () => {
-    expect(neighbors('scotland').prev.slug).toBe('airbnb')
-    expect(neighbors('airbnb').next.slug).toBe('scotland')
+    expect(neighbors('scotland').prev.slug).toBe('tour')
+    expect(neighbors('tour').next.slug).toBe('scotland')
   })
 })

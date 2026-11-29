@@ -21,8 +21,10 @@ const SHOTS = process.env.SHOTS
 
   await run('home', { width: 1440, height: 900 }, async (page) => {
     await page.goto(BASE + '/', { waitUntil: 'networkidle' })
-    assert.equal(await page.locator('#portfolio li').count(), 8)
-    assert.equal(await page.locator('#clients li').count(), 3)
+    assert.equal(await page.locator('#work li').count(), 9)
+    assert.equal(await page.getByText(/clients:/i).count(), 0)
+    const sony = page.getByRole('link', { name: 'α Imaging Collective' })
+    assert.equal(await sony.getAttribute('href'), 'https://alphauniverse.com/stories/the-alpha-imaging-collective/')
     assert.equal(await page.getByText(/store|preset|rates|availability/i).count(), 0)
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/home.png`, fullPage: true })
   })
@@ -55,8 +57,8 @@ const SHOTS = process.env.SHOTS
   })
 
   await run('deep link + 404', { width: 1280, height: 800 }, async (page) => {
-    await page.goto(BASE + '/mikeposner?p=5', { waitUntil: 'networkidle' })
-    await counter(page, '5 / 9')
+    await page.goto(BASE + '/tour?p=5', { waitUntil: 'networkidle' })
+    await counter(page, '5 / 7')
     await page.goto(BASE + '/nope', { waitUntil: 'networkidle' })
     await page.getByText('Nothing here.').waitFor()
   })

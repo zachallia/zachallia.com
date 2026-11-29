@@ -1,16 +1,12 @@
 import raw from '../data/galleries.json'
 
 export type Photo = { id: string; w: number; h: number; color: string }
-export type Group = 'portfolio' | 'clients'
-export type Gallery = { slug: string; title: string; group: Group; cover: string; photos: Photo[] }
+export type Gallery = { slug: string; title: string; note?: string; cover: string; photos: Photo[] }
 
 export const hero = raw.hero as Photo
-export const galleries = raw.galleries as Gallery[]
+export const COLLECTIVE_URL = 'https://alphauniverse.com/stories/the-alpha-imaging-collective/'
 
-export const groups: { key: Group; label: string }[] = [
-  { key: 'portfolio', label: 'Portfolio' },
-  { key: 'clients', label: 'Clients' },
-]
+export const galleries = raw.galleries as Gallery[]
 
 export const WIDTHS = [800, 1600, 2400] as const
 

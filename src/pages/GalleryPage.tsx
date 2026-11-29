@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { Img } from '../components/Img'
 import { Lightbox } from '../components/Lightbox'
-import { findGallery, groups, neighbors } from '../lib/data'
+import { findGallery, neighbors } from '../lib/data'
 import { justify } from '../lib/justify'
 import { NotFound } from './NotFound'
 
@@ -46,16 +46,16 @@ export function GalleryPage() {
   const target = width < 640 ? 220 : width < 1100 ? 340 : 440
   const rows = width ? justify(g.photos, width, target, gap) : []
   const { prev, next } = neighbors(g.slug)
-  const group = groups.find((x) => x.key === g.group)!
 
   return (
     <article className="mx-auto max-w-[1600px] px-4 sm:px-8">
       <header className="flex flex-wrap items-end justify-between gap-4 py-10 sm:py-16">
         <div>
-          <Link to={`/#${group.key}`} className="text-[13px] uppercase tracking-[0.14em] text-muted hover:text-ink">
-            {group.label}
+          <Link to="/#work" className="text-[13px] uppercase tracking-[0.14em] text-muted hover:text-ink">
+            Work
           </Link>
           <h1 className="mt-2 font-serif text-6xl leading-none tracking-tight sm:text-8xl">{g.title}</h1>
+          {g.note && <p className="mt-3 font-serif text-2xl italic text-muted sm:text-3xl">{g.note}</p>}
         </div>
         <p className="text-[13px] tabular-nums text-muted">{g.photos.length} photographs</p>
       </header>

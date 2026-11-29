@@ -38,6 +38,15 @@ projects:
                 source: /contact
                 destination: /
               - type: redirect
+                source: /mikeposner
+                destination: /tour
+              - type: redirect
+                source: /peerspace
+                destination: /
+              - type: redirect
+                source: /airbnb
+                destination: /
+              - type: redirect
                 source: /buick
                 destination: /
               - type: redirect

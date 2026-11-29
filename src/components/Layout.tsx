@@ -17,8 +17,8 @@ export function Layout() {
             Zach Allia
           </Link>
           <nav className="flex gap-5 text-[13px] text-muted sm:gap-7">
-            <NavLink to="/#portfolio" className="hover:text-ink">Portfolio</NavLink>
-            <NavLink to="/#clients" className="hover:text-ink">Clients</NavLink>
+            <NavLink to="/#work" className="hover:text-ink">Work</NavLink>
+            <NavLink to="/#about" className="hover:text-ink">About</NavLink>
             <a href={SOCIAL[0].href} target="_blank" rel="noreferrer" className="hidden hover:text-ink sm:inline">
               Instagram
             </a>
