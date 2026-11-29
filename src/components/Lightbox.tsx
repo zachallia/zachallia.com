@@ -11,9 +11,15 @@ export function Lightbox({ photos, initial, title, onChange, onClose }: Props) {
   const p = photos[index]
   const go = useCallback((d: number) => setIndex((i) => (i + d + n) % n), [n])
   const first = useRef(true)
+  const closed = useRef(false)
+  const close = useCallback(() => {
+    closed.current = true
+    onClose()
+  }, [onClose])
   useEffect(() => {
     if (first.current) return void (first.current = false)
-    onChange(index)
+    // a URL sync landing after close would reopen the lightbox
+    if (!closed.current) onChange(index)
   }, [index, onChange])
   const closeRef = useRef<HTMLButtonElement>(null)
   const touch = useRef<number | null>(null)
@@ -31,13 +37,13 @@ export function Lightbox({ photos, initial, title, onChange, onClose }: Props) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape') close()
       else if (e.key === 'ArrowRight') go(1)
       else if (e.key === 'ArrowLeft') go(-1)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [go, onClose])
+  }, [go, close])
 
   // warm the neighbors so arrowing feels instant
   useEffect(() => {
@@ -63,7 +69,7 @@ export function Lightbox({ photos, initial, title, onChange, onClose }: Props) {
         <span className="tabular-nums text-paper/60" data-testid="counter">
           {index + 1} / {n}
         </span>
-        <button ref={closeRef} onClick={onClose} className="px-2 py-1 hover:text-paper/70" aria-label="Close">
+        <button ref={closeRef} onClick={close} className="px-2 py-1 hover:text-paper/70" aria-label="Close">
           Close
         </button>
       </div>

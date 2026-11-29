@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Img } from '../components/Img'
 import { COLLECTIVE_URL, coverOf, galleries, hero } from '../lib/data'
+import { SOCIAL } from '../lib/social'
 
 export function Home() {
   return (
@@ -14,7 +15,11 @@ export function Home() {
             People, places, <em>&amp; puppies.</em>
           </h1>
           <p className="max-w-md self-end text-[15px] leading-relaxed text-muted sm:col-span-4 sm:col-start-9">
-            An archive of photographs from before I put the camera down.
+            An archive of some of my photos. I don’t shoot anymore. More on{' '}
+            <a href={SOCIAL[0].href} target="_blank" rel="noreferrer" className="text-ink underline decoration-1 underline-offset-4">
+              Instagram
+            </a>
+            .
           </p>
         </div>
       </section>
@@ -52,15 +57,12 @@ export function Home() {
           <h2 className="text-[13px] font-medium uppercase tracking-[0.14em]">About</h2>
         </div>
         <div className="grid gap-8 sm:grid-cols-12">
-          <p className="font-serif text-3xl leading-tight sm:col-span-8 sm:text-5xl">
+          <p className="font-serif text-3xl leading-tight sm:col-span-9 sm:text-5xl">
             I was an inaugural member of Sony’s{' '}
             <a href={COLLECTIVE_URL} target="_blank" rel="noreferrer" className="italic underline decoration-1 underline-offset-[6px] hover:decoration-2">
               α Imaging Collective
             </a>{' '}
             in 2016, worked with hundreds of clients, and made a lot of friends along the way.
-          </p>
-          <p className="self-end text-[15px] leading-relaxed text-muted sm:col-span-3 sm:col-start-10">
-            I don’t shoot anymore. These are the ones I still like.
           </p>
         </div>
       </section>

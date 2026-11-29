@@ -52,7 +52,7 @@ const SHOTS = process.env.SHOTS
     await page.keyboard.press('Escape')
     await page.getByRole('dialog').waitFor({ state: 'detached', timeout: 3000 })
     assert.doesNotMatch(page.url(), /\?p=/)
-    await page.getByRole('link', { name: /Next\s*Puppies/ }).click()
+    await page.getByRole('link', { name: /Next\s*People/ }).click()
     await page.waitForURL(/\/animals$/)
   })
 
@@ -71,7 +71,11 @@ const SHOTS = process.env.SHOTS
     await counter(page, '8 / 13')
     for (let i = 0; i < 9; i++) await page.keyboard.press('ArrowLeft', { delay: 5 })
     await counter(page, '12 / 13')
-    await page.waitForURL(/\?p=12$/)
+    await page.keyboard.press('ArrowLeft')
+    await page.keyboard.press('Escape')
+    await page.getByRole('dialog').waitFor({ state: 'detached', timeout: 5000 })
+    await page.waitForTimeout(500)
+    assert.equal(await page.getByRole('dialog').count(), 0, 'lightbox reopened after Escape')
   })
 
   await run('mobile', { width: 390, height: 844 }, async (page) => {
