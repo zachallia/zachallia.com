@@ -21,7 +21,7 @@ const SHOTS = process.env.SHOTS
 
   await run('home', { width: 1440, height: 900 }, async (page) => {
     await page.goto(BASE + '/', { waitUntil: 'networkidle' })
-    assert.equal(await page.locator('#work li').count(), 8)
+    assert.equal(await page.locator('#work li').count(), 7)
     assert.equal(await page.getByText(/clients:/i).count(), 0)
     const sony = page.getByRole('link', { name: 'α Imaging Collective' })
     assert.equal(await sony.getAttribute('href'), 'https://alphauniverse.com/stories/the-alpha-imaging-collective/')
@@ -68,10 +68,10 @@ const SHOTS = process.env.SHOTS
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 8 })
     await page.goto(BASE + '/animals?p=1', { waitUntil: 'networkidle' })
     for (let i = 0; i < 7; i++) await page.keyboard.press('ArrowRight', { delay: 5 })
-    await counter(page, '8 / 12')
+    await counter(page, '8 / 13')
     for (let i = 0; i < 9; i++) await page.keyboard.press('ArrowLeft', { delay: 5 })
-    await counter(page, '11 / 12')
-    await page.waitForURL(/\?p=11$/)
+    await counter(page, '12 / 13')
+    await page.waitForURL(/\?p=12$/)
   })
 
   await run('mobile', { width: 390, height: 844 }, async (page) => {

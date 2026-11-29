@@ -49,6 +49,9 @@ projects:
                 source: /airbnb
                 destination: /
               - type: redirect
+                source: /bali
+                destination: /
+              - type: redirect
                 source: /wedding
                 destination: /
               - type: redirect

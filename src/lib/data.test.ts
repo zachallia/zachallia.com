@@ -8,9 +8,9 @@ const pub = resolve(process.cwd(), 'public')
 describe('gallery data', () => {
   it('has the curated sets in story order', () => {
     expect(galleries.map((g) => g.slug)).toEqual([
-      'scotland', 'japan', 'animals', 'portraits', 'istria', 'bali', 'jordan', 'tour',
+      'scotland', 'japan', 'animals', 'portraits', 'istria', 'jordan', 'tour',
     ])
-    expect(galleries.reduce((s, g) => s + g.photos.length, 0)).toBe(62)
+    expect(galleries.reduce((s, g) => s + g.photos.length, 0)).toBe(59)
   })
 
   it('has every image file on disk at every width', () => {
