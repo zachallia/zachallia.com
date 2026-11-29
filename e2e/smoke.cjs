@@ -27,6 +27,16 @@ const SHOTS = process.env.SHOTS
     assert.equal(await sony.getAttribute('href'), 'https://alphauniverse.com/stories/the-alpha-imaging-collective/')
     assert.equal(await page.locator('a[href="https://www.linkedin.com/in/zachallia"]').count(), 2)
     assert.equal(await page.locator('a[href*="twitter.com"], a[href*="amzn.to"], a[href*="bhphotovideo"]').count(), 0)
+    const kit = page.locator('a[href*="amazon.com/s"]')
+    assert.equal(await kit.count(), 3)
+    for (const h of await kit.evaluateAll((a) => a.map((x) => x.href + ' ' + x.rel))) {
+      assert.match(h, /[?&]tag=zachallia-20\b/); assert.match(h, /sponsored/)
+    }
+    await page.getByText('As an Amazon Associate I earn from qualifying purchases.').waitFor()
+    // hero rotates: a second slide fades in
+    const visible = () => page.locator('[data-testid=hero] img.opacity-100').getAttribute('src')
+    const first = await visible()
+    await page.waitForFunction((f) => document.querySelector('[data-testid=hero] img.opacity-100')?.getAttribute('src') !== f, first, { timeout: 10000 })
     assert.equal(await page.getByText(/store|preset|rates|availability/i).count(), 0)
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/home.png`, fullPage: true })
   })

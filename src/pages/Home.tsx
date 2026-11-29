@@ -1,20 +1,30 @@
 import { Link } from 'react-router-dom'
 import { Img } from '../components/Img'
-import { COLLECTIVE_URL, coverOf, galleries, hero } from '../lib/data'
+import { Hero } from '../components/Hero'
+import { COLLECTIVE_URL, coverOf, galleries } from '../lib/data'
 import { LINKEDIN, SOCIAL } from '../lib/social'
+
+const AMAZON_TAG = 'zachallia-20'
+
+function Kit({ q, children }: { q: string; children: React.ReactNode }) {
+  const href = `https://www.amazon.com/s?k=${encodeURIComponent(q)}&tag=${AMAZON_TAG}`
+  return (
+    <a href={href} target="_blank" rel="sponsored noopener noreferrer" className="text-ink underline decoration-1 underline-offset-4">
+      {children}
+    </a>
+  )
+}
 
 export function Home() {
   return (
     <>
       <section className="mx-auto max-w-[1600px] px-4 pt-6 sm:px-8 sm:pt-10">
-        <div className="relative aspect-[4/5] overflow-hidden sm:aspect-[3/2] lg:aspect-[21/9]">
-          <Img photo={hero} alt="" sizes="100vw" eager />
-        </div>
+        <Hero />
         <div className="max-w-5xl space-y-6 py-12 sm:space-y-8 sm:py-20">
           <h1 className="font-serif text-5xl leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
             People, places, <em>&amp; puppies.</em>
           </h1>
-          <p className="max-w-2xl text-[15px] leading-relaxed text-muted sm:text-base">
+          <p className="max-w-3xl text-lg leading-relaxed text-muted sm:text-xl">
             An archive of some of my photos. I don’t shoot anymore. More on{' '}
             <a href={SOCIAL[0].href} target="_blank" rel="noreferrer" className="text-ink underline decoration-1 underline-offset-4">
               Instagram
@@ -64,7 +74,7 @@ export function Home() {
             </a>{' '}
             in 2016, worked with hundreds of clients, and made a lot of friends along the way.
           </p>
-          <div className="max-w-2xl space-y-3 text-[15px] leading-relaxed text-muted sm:text-base">
+          <div className="max-w-2xl space-y-3 text-lg leading-relaxed text-muted sm:text-xl">
             <p>
               These days I’m doing other things. Find me on{' '}
               <a href={LINKEDIN} target="_blank" rel="noreferrer" className="text-ink underline decoration-1 underline-offset-4">
@@ -72,7 +82,11 @@ export function Home() {
               </a>
               .
             </p>
-            <p>Shot mostly on a Sony a7R III and a9, usually with a Sigma 24mm f/1.4.</p>
+            <p>
+              Shot mostly on a Sony <Kit q="Sony a7R III">a7R III</Kit> and <Kit q="Sony a9">a9</Kit>, usually with a{' '}
+              <Kit q="Sigma 24mm f/1.4 DG HSM Art Sony E">Sigma 24mm f/1.4</Kit>.
+            </p>
+            <p className="text-sm">As an Amazon Associate I earn from qualifying purchases.</p>
           </div>
         </div>
       </section>

@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { HERO_SLIDES } from '../components/Hero'
 import { galleries, hero, neighbors, srcSet, WIDTHS } from './data'
 
 const pub = resolve(process.cwd(), 'public')
@@ -27,6 +28,14 @@ describe('gallery data', () => {
     for (const g of galleries) expect(g.photos.map((p) => p.id)).toContain(g.cover)
     const ids = galleries.flatMap((g) => g.photos.map((p) => p.id))
     expect(new Set(ids).size).toBe(ids.length)
+  })
+
+  it('only rotates wide photos that exist in the site', () => {
+    expect(HERO_SLIDES.length).toBeGreaterThanOrEqual(5)
+    for (const s of HERO_SLIDES) {
+      expect(s.photo, s.id).toBeDefined()
+      expect(s.photo.w / s.photo.h, s.id).toBeGreaterThanOrEqual(1.4)
+    }
   })
 
   it('wraps neighbors around the ends', () => {
