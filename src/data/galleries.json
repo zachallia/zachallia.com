@@ -1,0 +1,771 @@
+{
+ "hero": {
+  "id": "hero",
+  "w": 2280,
+  "h": 1520,
+  "color": "#968f8b"
+ },
+ "galleries": [
+  {
+   "slug": "wedding",
+   "title": "Wedding",
+   "group": "portfolio",
+   "photos": [
+    {
+     "id": "wedding-01",
+     "w": 2500,
+     "h": 1667,
+     "color": "#7a7877"
+    },
+    {
+     "id": "wedding-02",
+     "w": 2500,
+     "h": 1667,
+     "color": "#696564"
+    },
+    {
+     "id": "wedding-03",
+     "w": 2500,
+     "h": 1667,
+     "color": "#545866"
+    },
+    {
+     "id": "wedding-04",
+     "w": 2500,
+     "h": 1667,
+     "color": "#737277"
+    },
+    {
+     "id": "wedding-05",
+     "w": 2500,
+     "h": 1667,
+     "color": "#57696f"
+    },
+    {
+     "id": "wedding-06",
+     "w": 2500,
+     "h": 1667,
+     "color": "#666758"
+    },
+    {
+     "id": "wedding-07",
+     "w": 2500,
+     "h": 1667,
+     "color": "#5f6979"
+    },
+    {
+     "id": "wedding-08",
+     "w": 2500,
+     "h": 1667,
+     "color": "#5d7081"
+    },
+    {
+     "id": "wedding-09",
+     "w": 2500,
+     "h": 1667,
+     "color": "#94969c"
+    },
+    {
+     "id": "wedding-10",
+     "w": 2500,
+     "h": 2001,
+     "color": "#a09b95"
+    },
+    {
+     "id": "wedding-11",
+     "w": 2500,
+     "h": 1667,
+     "color": "#969890"
+    },
+    {
+     "id": "wedding-12",
+     "w": 2500,
+     "h": 1667,
+     "color": "#787871"
+    },
+    {
+     "id": "wedding-13",
+     "w": 2500,
+     "h": 1667,
+     "color": "#7b8569"
+    }
+   ]
+  },
+  {
+   "slug": "animals",
+   "title": "Puppies & More",
+   "group": "portfolio",
+   "photos": [
+    {
+     "id": "animals-01",
+     "w": 2500,
+     "h": 3126,
+     "color": "#dbd4d1"
+    },
+    {
+     "id": "animals-02",
+     "w": 2500,
+     "h": 3126,
+     "color": "#8d9296"
+    },
+    {
+     "id": "animals-03",
+     "w": 2500,
+     "h": 1667,
+     "color": "#625e5a"
+    },
+    {
+     "id": "animals-04",
+     "w": 2500,
+     "h": 1667,
+     "color": "#808285"
+    },
+    {
+     "id": "animals-05",
+     "w": 2500,
+     "h": 3126,
+     "color": "#7a6d65"
+    },
+    {
+     "id": "animals-06",
+     "w": 2500,
+     "h": 1667,
+     "color": "#4f4c47"
+    },
+    {
+     "id": "animals-07",
+     "w": 2500,
+     "h": 1667,
+     "color": "#bcb1ac"
+    },
+    {
+     "id": "animals-08",
+     "w": 2500,
+     "h": 3124,
+     "color": "#a5918b"
+    },
+    {
+     "id": "animals-09",
+     "w": 2500,
+     "h": 1667,
+     "color": "#937f77"
+    },
+    {
+     "id": "animals-10",
+     "w": 2500,
+     "h": 1667,
+     "color": "#736c69"
+    },
+    {
+     "id": "animals-11",
+     "w": 2429,
+     "h": 3642,
+     "color": "#535350"
+    },
+    {
+     "id": "animals-12",
+     "w": 2500,
+     "h": 3126,
+     "color": "#959ea4"
+    },
+    {
+     "id": "animals-13",
+     "w": 2500,
+     "h": 3124,
+     "color": "#6a6458"
+    },
+    {
+     "id": "animals-14",
+     "w": 2500,
+     "h": 1667,
+     "color": "#7b726b"
+    },
+    {
+     "id": "animals-15",
+     "w": 2429,
+     "h": 3642,
+     "color": "#8b8786"
+    },
+    {
+     "id": "animals-16",
+     "w": 2500,
+     "h": 1667,
+     "color": "#807c77"
+    },
+    {
+     "id": "animals-17",
+     "w": 2410,
+     "h": 3012,
+     "color": "#807c6b"
+    },
+    {
+     "id": "animals-18",
+     "w": 2500,
+     "h": 3124,
+     "color": "#806d62"
+    },
+    {
+     "id": "animals-19",
+     "w": 2500,
+     "h": 1667,
+     "color": "#827870"
+    },
+    {
+     "id": "animals-20",
+     "w": 2500,
+     "h": 1786,
+     "color": "#8c8785"
+    },
+    {
+     "id": "animals-21",
+     "w": 2429,
+     "h": 3642,
+     "color": "#8e8883"
+    }
+   ]
+  },
+  {
+   "slug": "portraits",
+   "title": "Portraits",
+   "group": "portfolio",
+   "photos": [
+    {
+     "id": "portraits-01",
+     "w": 2500,
+     "h": 1667,
+     "color": "#53504f"
+    },
+    {
+     "id": "portraits-02",
+     "w": 2428,
+     "h": 3643,
+     "color": "#525458"
+    },
+    {
+     "id": "portraits-03",
+     "w": 2500,
+     "h": 1999,
+     "color": "#8b7e78"
+    },
+    {
+     "id": "portraits-04",
+     "w": 2500,
+     "h": 3126,
+     "color": "#aab8b5"
+    },
+    {
+     "id": "portraits-05",
+     "w": 2500,
+     "h": 1667,
+     "color": "#87645e"
+    },
+    {
+     "id": "portraits-06",
+     "w": 2500,
+     "h": 1667,
+     "color": "#524d4f"
+    },
+    {
+     "id": "portraits-07",
+     "w": 2500,
+     "h": 3126,
+     "color": "#4b494a"
+    },
+    {
+     "id": "portraits-08",
+     "w": 2500,
+     "h": 3125,
+     "color": "#a29b9c"
+    },
+    {
+     "id": "portraits-09",
+     "w": 2500,
+     "h": 1667,
+     "color": "#4e494b"
+    },
+    {
+     "id": "portraits-10",
+     "w": 2500,
+     "h": 1667,
+     "color": "#8d7b69"
+    }
+   ]
+  },
+  {
+   "slug": "japan",
+   "title": "Japan",
+   "group": "portfolio",
+   "photos": [
+    {
+     "id": "japan-01",
+     "w": 2500,
+     "h": 1667,
+     "color": "#463036"
+    },
+    {
+     "id": "japan-02",
+     "w": 2500,
+     "h": 1667,
+     "color": "#4f4c47"
+    },
+    {
+     "id": "japan-03",
+     "w": 2500,
+     "h": 1667,
+     "color": "#a7aaad"
+    },
+    {
+     "id": "japan-04",
+     "w": 2429,
+     "h": 3642,
+     "color": "#6f6959"
+    },
+    {
+     "id": "japan-05",
+     "w": 2500,
+     "h": 3126,
+     "color": "#4b4b49"
+    },
+    {
+     "id": "japan-06",
+     "w": 2500,
+     "h": 1667,
+     "color": "#87645e"
+    },
+    {
+     "id": "japan-07",
+     "w": 2500,
+     "h": 1667,
+     "color": "#7b797b"
+    },
+    {
+     "id": "japan-08",
+     "w": 2500,
+     "h": 1667,
+     "color": "#3a4a47"
+    },
+    {
+     "id": "japan-09",
+     "w": 2500,
+     "h": 1667,
+     "color": "#3e383c"
+    },
+    {
+     "id": "japan-10",
+     "w": 2500,
+     "h": 1667,
+     "color": "#4a483f"
+    }
+   ]
+  },
+  {
+   "slug": "scotland",
+   "title": "Scotland",
+   "group": "portfolio",
+   "photos": [
+    {
+     "id": "scotland-01",
+     "w": 2429,
+     "h": 3642,
+     "color": "#8b8786"
+    },
+    {
+     "id": "scotland-02",
+     "w": 2500,
+     "h": 1563,
+     "color": "#7e7a73"
+    },
+    {
+     "id": "scotland-03",
+     "w": 2500,
+     "h": 1667,
+     "color": "#8a9096"
+    },
+    {
+     "id": "scotland-04",
+     "w": 2500,
+     "h": 1667,
+     "color": "#7c7f83"
+    },
+    {
+     "id": "scotland-05",
+     "w": 2429,
+     "h": 3642,
+     "color": "#8b868c"
+    },
+    {
+     "id": "scotland-06",
+     "w": 2500,
+     "h": 1667,
+     "color": "#817d7e"
+    },
+    {
+     "id": "scotland-07",
+     "w": 2500,
+     "h": 1667,
+     "color": "#5d5776"
+    },
+    {
+     "id": "scotland-08",
+     "w": 2500,
+     "h": 1667,
+     "color": "#9b999a"
+    },
+    {
+     "id": "scotland-09",
+     "w": 2500,
+     "h": 1667,
+     "color": "#807c77"
+    },
+    {
+     "id": "scotland-10",
+     "w": 2500,
+     "h": 1667,
+     "color": "#7d7c7b"
+    },
+    {
+     "id": "scotland-11",
+     "w": 2500,
+     "h": 3126,
+     "color": "#929292"
+    },
+    {
+     "id": "scotland-12",
+     "w": 2500,
+     "h": 1667,
+     "color": "#87807a"
+    },
+    {
+     "id": "scotland-13",
+     "w": 2500,
+     "h": 1667,
+     "color": "#856d5d"
+    },
+    {
+     "id": "scotland-14",
+     "w": 2500,
+     "h": 3126,
+     "color": "#b1adab"
+    }
+   ]
+  },
+  {
+   "slug": "istria",
+   "title": "Istria, Croatia",
+   "group": "portfolio",
+   "photos": [
+    {
+     "id": "istria-01",
+     "w": 2030,
+     "h": 2538,
+     "color": "#3e4b50"
+    },
+    {
+     "id": "istria-02",
+     "w": 2500,
+     "h": 1667,
+     "color": "#5f6360"
+    },
+    {
+     "id": "istria-03",
+     "w": 2500,
+     "h": 1667,
+     "color": "#505353"
+    },
+    {
+     "id": "istria-04",
+     "w": 2500,
+     "h": 1667,
+     "color": "#4c5043"
+    },
+    {
+     "id": "istria-05",
+     "w": 2500,
+     "h": 1667,
+     "color": "#555556"
+    },
+    {
+     "id": "istria-06",
+     "w": 2500,
+     "h": 1667,
+     "color": "#5c5a56"
+    }
+   ]
+  },
+  {
+   "slug": "bali",
+   "title": "Bali",
+   "group": "portfolio",
+   "photos": [
+    {
+     "id": "bali-01",
+     "w": 2500,
+     "h": 3124,
+     "color": "#767573"
+    },
+    {
+     "id": "bali-02",
+     "w": 2500,
+     "h": 1667,
+     "color": "#585245"
+    },
+    {
+     "id": "bali-03",
+     "w": 2500,
+     "h": 1897,
+     "color": "#686453"
+    },
+    {
+     "id": "bali-04",
+     "w": 2500,
+     "h": 3124,
+     "color": "#6a6458"
+    }
+   ]
+  },
+  {
+   "slug": "jordan",
+   "title": "Jordan",
+   "group": "portfolio",
+   "photos": [
+    {
+     "id": "jordan-01",
+     "w": 2500,
+     "h": 1667,
+     "color": "#59524d"
+    },
+    {
+     "id": "jordan-02",
+     "w": 2500,
+     "h": 1667,
+     "color": "#826856"
+    },
+    {
+     "id": "jordan-03",
+     "w": 2500,
+     "h": 1667,
+     "color": "#a68478"
+    },
+    {
+     "id": "jordan-04",
+     "w": 2500,
+     "h": 1667,
+     "color": "#b5917b"
+    },
+    {
+     "id": "jordan-05",
+     "w": 2500,
+     "h": 2500,
+     "color": "#b3a2a9"
+    },
+    {
+     "id": "jordan-06",
+     "w": 2500,
+     "h": 1667,
+     "color": "#8e7d79"
+    },
+    {
+     "id": "jordan-07",
+     "w": 2500,
+     "h": 2500,
+     "color": "#8aa09c"
+    },
+    {
+     "id": "jordan-08",
+     "w": 2500,
+     "h": 1667,
+     "color": "#5f7b82"
+    }
+   ]
+  },
+  {
+   "slug": "mikeposner",
+   "title": "Mike Posner",
+   "group": "clients",
+   "photos": [
+    {
+     "id": "mikeposner-01",
+     "w": 2500,
+     "h": 1667,
+     "color": "#4a4453"
+    },
+    {
+     "id": "mikeposner-02",
+     "w": 2500,
+     "h": 1667,
+     "color": "#32343c"
+    },
+    {
+     "id": "mikeposner-03",
+     "w": 2500,
+     "h": 1667,
+     "color": "#383e43"
+    },
+    {
+     "id": "mikeposner-04",
+     "w": 2500,
+     "h": 1667,
+     "color": "#47484c"
+    },
+    {
+     "id": "mikeposner-05",
+     "w": 2500,
+     "h": 1667,
+     "color": "#333741"
+    },
+    {
+     "id": "mikeposner-06",
+     "w": 2500,
+     "h": 1667,
+     "color": "#54546d"
+    },
+    {
+     "id": "mikeposner-07",
+     "w": 2500,
+     "h": 1667,
+     "color": "#33333a"
+    },
+    {
+     "id": "mikeposner-08",
+     "w": 2500,
+     "h": 1667,
+     "color": "#5e5875"
+    },
+    {
+     "id": "mikeposner-09",
+     "w": 2500,
+     "h": 1667,
+     "color": "#333342"
+    },
+    {
+     "id": "mikeposner-10",
+     "w": 2500,
+     "h": 1667,
+     "color": "#6a595f"
+    },
+    {
+     "id": "mikeposner-11",
+     "w": 2500,
+     "h": 1667,
+     "color": "#3a3951"
+    },
+    {
+     "id": "mikeposner-12",
+     "w": 2500,
+     "h": 1667,
+     "color": "#823171"
+    },
+    {
+     "id": "mikeposner-13",
+     "w": 2500,
+     "h": 1667,
+     "color": "#383940"
+    }
+   ]
+  },
+  {
+   "slug": "airbnb",
+   "title": "AirBnB",
+   "group": "clients",
+   "photos": [
+    {
+     "id": "airbnb-01",
+     "w": 2500,
+     "h": 1667,
+     "color": "#534743"
+    },
+    {
+     "id": "airbnb-02",
+     "w": 2500,
+     "h": 1667,
+     "color": "#584f52"
+    },
+    {
+     "id": "airbnb-03",
+     "w": 2500,
+     "h": 1667,
+     "color": "#4c474d"
+    },
+    {
+     "id": "airbnb-04",
+     "w": 2429,
+     "h": 3642,
+     "color": "#8f9398"
+    },
+    {
+     "id": "airbnb-05",
+     "w": 2429,
+     "h": 3642,
+     "color": "#95979a"
+    },
+    {
+     "id": "airbnb-06",
+     "w": 2500,
+     "h": 1667,
+     "color": "#777677"
+    }
+   ]
+  },
+  {
+   "slug": "peerspace",
+   "title": "Peerspace",
+   "group": "clients",
+   "photos": [
+    {
+     "id": "peerspace-01",
+     "w": 2500,
+     "h": 3126,
+     "color": "#828386"
+    },
+    {
+     "id": "peerspace-02",
+     "w": 2500,
+     "h": 3126,
+     "color": "#8b8385"
+    },
+    {
+     "id": "peerspace-03",
+     "w": 2500,
+     "h": 1667,
+     "color": "#8b8f8f"
+    },
+    {
+     "id": "peerspace-04",
+     "w": 2500,
+     "h": 3124,
+     "color": "#847d7b"
+    },
+    {
+     "id": "peerspace-05",
+     "w": 2500,
+     "h": 1667,
+     "color": "#9c9e9b"
+    },
+    {
+     "id": "peerspace-06",
+     "w": 2429,
+     "h": 3642,
+     "color": "#b8b4b1"
+    },
+    {
+     "id": "peerspace-07",
+     "w": 2500,
+     "h": 1667,
+     "color": "#afb3b3"
+    },
+    {
+     "id": "peerspace-08",
+     "w": 2500,
+     "h": 1667,
+     "color": "#b8b1b0"
+    },
+    {
+     "id": "peerspace-09",
+     "w": 2429,
+     "h": 3642,
+     "color": "#6f6a6d"
+    }
+   ]
+  }
+ ]
+}

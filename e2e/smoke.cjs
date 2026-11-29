@@ -1,0 +1,80 @@
+// Browser smoke test against `vite preview`. Run: npm run e2e
+const { chromium } = require('playwright')
+const assert = require('node:assert/strict')
+const BASE = process.env.BASE || 'http://localhost:4173'
+const SHOTS = process.env.SHOTS
+
+;(async () => {
+  const browser = await chromium.launch()
+  const errors = []
+  const counter = (page, want) =>
+    page.waitForFunction((w) => document.querySelector('[data-testid=counter]')?.textContent.trim() === w, want, { timeout: 3000 })
+      .catch(async () => assert.fail(`counter: wanted ${want}, got ${await page.getByTestId('counter').textContent()}`))
+  const run = async (name, viewport, fn) => {
+    const page = await browser.newPage({ viewport, deviceScaleFactor: SHOTS ? 2 : 1 })
+    page.on('pageerror', (e) => errors.push(`${name}: ${e.message}`))
+    page.on('response', (r) => r.status() >= 400 && errors.push(`${name}: ${r.status()} ${r.url()}`))
+    await fn(page)
+    await page.close()
+    console.log('ok', name)
+  }
+
+  await run('home', { width: 1440, height: 900 }, async (page) => {
+    await page.goto(BASE + '/', { waitUntil: 'networkidle' })
+    assert.equal(await page.locator('#portfolio li').count(), 8)
+    assert.equal(await page.locator('#clients li').count(), 3)
+    assert.equal(await page.getByText(/store|preset|rates|availability/i).count(), 0)
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/home.png`, fullPage: true })
+  })
+
+  await run('gallery + lightbox', { width: 1440, height: 900 }, async (page) => {
+    await page.goto(BASE + '/japan', { waitUntil: 'networkidle' })
+    assert.equal(await page.locator('h1').textContent(), 'Japan')
+    const tiles = page.locator('[data-testid=grid] button')
+    assert.equal(await tiles.count(), 10)
+    // justified rows: every full row fills the grid width
+    const gridW = (await page.locator('[data-testid=grid]').boundingBox()).width
+    const rowW = await page.locator('[data-testid=grid] > div').first().evaluate((r) => r.scrollWidth)
+    assert.ok(Math.abs(rowW - gridW) <= 2, `row ${rowW} vs grid ${gridW}`)
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/gallery.png`, fullPage: true })
+    await tiles.nth(2).click()
+    await page.getByRole('dialog').waitFor()
+    await counter(page, '3 / 10')
+    assert.match(page.url(), /\?p=3$/)
+    await page.keyboard.press('ArrowRight')
+    await counter(page, '4 / 10')
+    await page.keyboard.press('ArrowLeft'); await page.keyboard.press('ArrowLeft'); await page.keyboard.press('ArrowLeft'); await page.keyboard.press('ArrowLeft')
+    await counter(page, '10 / 10')
+    await page.waitForLoadState('networkidle')
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/lightbox.png` })
+    await page.keyboard.press('Escape')
+    await page.getByRole('dialog').waitFor({ state: 'detached', timeout: 3000 })
+    assert.doesNotMatch(page.url(), /\?p=/)
+    await page.getByRole('link', { name: /Next\s*Scotland/ }).click()
+    await page.waitForURL(/\/scotland$/)
+  })
+
+  await run('deep link + 404', { width: 1280, height: 800 }, async (page) => {
+    await page.goto(BASE + '/mikeposner?p=5', { waitUntil: 'networkidle' })
+    await counter(page, '5 / 13')
+    await page.goto(BASE + '/nope', { waitUntil: 'networkidle' })
+    await page.getByText('Nothing here.').waitFor()
+  })
+
+  await run('mobile', { width: 390, height: 844 }, async (page) => {
+    for (const path of ['/', '/animals']) {
+      await page.goto(BASE + path, { waitUntil: 'networkidle' })
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+      assert.ok(over <= 0, `${path} scrolls horizontally by ${over}px`)
+    }
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/mobile-gallery.png` })
+    await page.locator('[data-testid=grid] button').first().click()
+    const box = await page.getByRole('dialog').boundingBox()
+    await page.mouse.move(box.width - 30, box.height / 2)
+    await page.touchscreen?.tap?.(box.width - 30, box.height / 2).catch(() => {})
+  })
+
+  await browser.close()
+  if (errors.length) { console.error(errors.join('\n')); process.exit(1) }
+  console.log('all passed')
+})().catch((e) => { console.error(e); process.exit(1) })

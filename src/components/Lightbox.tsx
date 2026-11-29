@@ -1,0 +1,98 @@
+import { useCallback, useEffect, useRef } from 'react'
+import { type Photo, src, srcSet } from '../lib/data'
+
+type Props = { photos: Photo[]; index: number; title: string; onChange: (i: number) => void; onClose: () => void }
+
+export function Lightbox({ photos, index, title, onChange, onClose }: Props) {
+  const n = photos.length
+  const p = photos[index]
+  // track the latest index in a ref so rapid key repeats don't read a stale value
+  const cur = useRef(index)
+  useEffect(() => void (cur.current = index), [index])
+  const go = useCallback(
+    (d: number) => {
+      cur.current = (cur.current + d + n) % n
+      onChange(cur.current)
+    },
+    [n, onChange],
+  )
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const touch = useRef<number | null>(null)
+
+  useEffect(() => {
+    const prevFocus = document.activeElement as HTMLElement | null
+    closeRef.current?.focus()
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prevOverflow
+      prevFocus?.focus()
+    }
+  }, [])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+      else if (e.key === 'ArrowRight') go(1)
+      else if (e.key === 'ArrowLeft') go(-1)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [go, onClose])
+
+  // warm the neighbors so arrowing feels instant
+  useEffect(() => {
+    for (const d of [1, -1]) new Image().src = src(photos[(index + d + n) % n].id, 1600)
+  }, [index, n, photos])
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${title}, photograph ${index + 1} of ${n}`}
+      className="fixed inset-0 z-50 flex flex-col bg-ink text-paper"
+      onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
+      onTouchEnd={(e) => {
+        if (touch.current === null) return
+        const dx = e.changedTouches[0].clientX - touch.current
+        if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1)
+        touch.current = null
+      }}
+    >
+      <div className="flex items-center justify-between px-4 py-3 text-[13px] sm:px-8">
+        <span className="font-serif text-xl">{title}</span>
+        <span className="tabular-nums text-paper/60" data-testid="counter">
+          {index + 1} / {n}
+        </span>
+        <button ref={closeRef} onClick={onClose} className="px-2 py-1 hover:text-paper/70" aria-label="Close">
+          Close
+        </button>
+      </div>
+      <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 pb-4 sm:px-20 sm:pb-8">
+        <img
+          key={p.id}
+          src={src(p.id, 1600)}
+          srcSet={srcSet(p)}
+          sizes="100vw"
+          alt={`${title}, photograph ${index + 1}`}
+          className="max-h-full max-w-full object-contain"
+          style={{ aspectRatio: `${p.w}/${p.h}`, backgroundColor: p.color }}
+        />
+        <button
+          onClick={() => go(-1)}
+          aria-label="Previous photograph"
+          className="absolute inset-y-0 left-0 w-1/3 cursor-w-resize sm:w-20"
+        >
+          <span className="hidden text-2xl text-paper/60 sm:inline">←</span>
+        </button>
+        <button
+          onClick={() => go(1)}
+          aria-label="Next photograph"
+          className="absolute inset-y-0 right-0 w-1/3 cursor-e-resize sm:w-20"
+        >
+          <span className="hidden text-2xl text-paper/60 sm:inline">→</span>
+        </button>
+      </div>
+    </div>
+  )
+}
