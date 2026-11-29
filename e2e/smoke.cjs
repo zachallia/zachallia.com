@@ -27,12 +27,11 @@ const SHOTS = process.env.SHOTS
     assert.equal(await sony.getAttribute('href'), 'https://alphauniverse.com/stories/the-alpha-imaging-collective/')
     assert.equal(await page.locator('a[href="https://www.linkedin.com/in/zachallia"]').count(), 2)
     assert.equal(await page.locator('a[href*="twitter.com"], a[href*="amzn.to"], a[href*="bhphotovideo"]').count(), 0)
-    const kit = page.locator('a[href*="amazon.com/s"]')
-    assert.equal(await kit.count(), 3)
-    for (const h of await kit.evaluateAll((a) => a.map((x) => x.href + ' ' + x.rel))) {
-      assert.match(h, /[?&]tag=zachallia-20\b/); assert.match(h, /sponsored/)
-    }
-    await page.getByText('As an Amazon Associate I earn from qualifying purchases.').waitFor()
+    assert.equal(await page.locator('a[href*="amazon."]').count(), 0)
+    assert.equal(await page.getByText(/Amazon Associate/).count(), 0)
+    await page.getByText('Shot mostly on a Sony a7R III and a9').waitFor()
+    // licensing stays hidden until keys are configured
+    assert.equal(await page.getByRole('link', { name: 'Licensing' }).count(), 0)
     // hero rotates: a second slide fades in
     const visible = () => page.locator('[data-testid=hero] img.opacity-100').getAttribute('src')
     const first = await visible()
