@@ -10,11 +10,11 @@ export function Home() {
         <div className="relative aspect-[4/5] overflow-hidden sm:aspect-[3/2] lg:aspect-[21/9]">
           <Img photo={hero} alt="" sizes="100vw" eager />
         </div>
-        <div className="grid gap-6 py-12 sm:grid-cols-12 sm:py-20">
-          <h1 className="font-serif text-5xl leading-[0.95] tracking-tight sm:col-span-7 sm:text-7xl lg:text-8xl">
+        <div className="max-w-5xl space-y-6 py-12 sm:space-y-8 sm:py-20">
+          <h1 className="font-serif text-5xl leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">
             People, places, <em>&amp; puppies.</em>
           </h1>
-          <p className="max-w-md self-end text-[15px] leading-relaxed text-muted sm:col-span-4 sm:col-start-9">
+          <p className="max-w-2xl text-[15px] leading-relaxed text-muted sm:text-base">
             An archive of some of my photos. I don’t shoot anymore. More on{' '}
             <a href={SOCIAL[0].href} target="_blank" rel="noreferrer" className="text-ink underline decoration-1 underline-offset-4">
               Instagram
@@ -56,17 +56,17 @@ export function Home() {
         <div className="mb-8 border-t border-ink pt-3">
           <h2 className="text-[13px] font-medium uppercase tracking-[0.14em]">About</h2>
         </div>
-        <div className="grid gap-8 sm:grid-cols-12">
-          <p className="font-serif text-3xl leading-tight sm:col-span-9 sm:text-5xl">
+        <div className="max-w-5xl space-y-8">
+          <p className="font-serif text-3xl leading-tight sm:text-5xl">
             I was an inaugural member of Sony’s{' '}
             <a href={COLLECTIVE_URL} target="_blank" rel="noreferrer" className="italic underline decoration-1 underline-offset-[6px] hover:decoration-2">
               α Imaging Collective
             </a>{' '}
             in 2016, worked with hundreds of clients, and made a lot of friends along the way.
           </p>
-          <div className="space-y-4 self-end text-[15px] leading-relaxed text-muted sm:col-span-3">
+          <div className="max-w-2xl space-y-3 text-[15px] leading-relaxed text-muted sm:text-base">
             <p>
-              I work in tech now. Find me on{' '}
+              These days I’m doing other things. Find me on{' '}
               <a href={LINKEDIN} target="_blank" rel="noreferrer" className="text-ink underline decoration-1 underline-offset-4">
                 LinkedIn
               </a>
