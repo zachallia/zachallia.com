@@ -25,8 +25,18 @@ const SHOTS = process.env.SHOTS
     assert.equal(await page.getByText(/clients:/i).count(), 0)
     const sony = page.getByRole('link', { name: 'α Imaging Collective' })
     assert.equal(await sony.getAttribute('href'), 'https://alphauniverse.com/stories/the-alpha-imaging-collective/')
+    assert.equal(await page.locator('a[href="https://www.linkedin.com/in/zachallia"]').count(), 2)
+    assert.equal(await page.locator('a[href*="twitter.com"], a[href*="amzn.to"], a[href*="bhphotovideo"]').count(), 0)
     assert.equal(await page.getByText(/store|preset|rates|availability/i).count(), 0)
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/home.png`, fullPage: true })
+  })
+
+  await run('robots + noai', { width: 800, height: 600 }, async (page) => {
+    const r = await page.request.get(BASE + '/robots.txt')
+    assert.equal(r.status(), 200)
+    assert.match(await r.text(), /User-agent: GPTBot\s+Disallow: \//)
+    await page.goto(BASE + '/')
+    assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noai, noimageai')
   })
 
   await run('gallery + lightbox', { width: 1440, height: 900 }, async (page) => {

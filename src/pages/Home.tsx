@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Img } from '../components/Img'
 import { COLLECTIVE_URL, coverOf, galleries, hero } from '../lib/data'
-import { SOCIAL } from '../lib/social'
+import { LINKEDIN, SOCIAL } from '../lib/social'
 
 export function Home() {
   return (
@@ -64,6 +64,16 @@ export function Home() {
             </a>{' '}
             in 2016, worked with hundreds of clients, and made a lot of friends along the way.
           </p>
+          <div className="space-y-4 self-end text-[15px] leading-relaxed text-muted sm:col-span-3">
+            <p>
+              I work in tech now. Find me on{' '}
+              <a href={LINKEDIN} target="_blank" rel="noreferrer" className="text-ink underline decoration-1 underline-offset-4">
+                LinkedIn
+              </a>
+              .
+            </p>
+            <p>Shot mostly on a Sony a7R III and a9, usually with a Sigma 24mm f/1.4.</p>
+          </div>
         </div>
       </section>
     </>
