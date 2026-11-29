@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { Img } from '../components/Img'
 import { Lightbox } from '../components/Lightbox'
@@ -30,11 +30,17 @@ export function GalleryPage() {
     return () => void (document.title = 'Zach Allia, Photographs')
   }, [g])
 
+  const isOpen = params.has('p')
+  const setOpen = useCallback(
+    (i: number | null) =>
+      setParams(i === null ? {} : { p: String(i + 1) }, { replace: isOpen && i !== null, preventScrollReset: true }),
+    [setParams, isOpen],
+  )
+  const close = useCallback(() => setOpen(null), [setOpen])
+
   if (!g) return <NotFound />
 
   const open = params.has('p') ? Math.min(Math.max(parseInt(params.get('p')!) - 1 || 0, 0), g.photos.length - 1) : null
-  const setOpen = (i: number | null) =>
-    setParams(i === null ? {} : { p: String(i + 1) }, { replace: open !== null && i !== null, preventScrollReset: true })
 
   const gap = width < 640 ? 6 : 12
   const target = width < 640 ? 220 : width < 1100 ? 340 : 440
@@ -87,7 +93,7 @@ export function GalleryPage() {
       </nav>
 
       {open !== null && (
-        <Lightbox photos={g.photos} index={open} title={g.title} onChange={setOpen} onClose={() => setOpen(null)} />
+        <Lightbox photos={g.photos} initial={open} title={g.title} onChange={setOpen} onClose={close} />
       )}
     </article>
   )

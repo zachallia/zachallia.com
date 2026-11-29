@@ -1,21 +1,20 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { type Photo, src, srcSet } from '../lib/data'
 
-type Props = { photos: Photo[]; index: number; title: string; onChange: (i: number) => void; onClose: () => void }
+type Props = { photos: Photo[]; initial: number; title: string; onChange: (i: number) => void; onClose: () => void }
 
-export function Lightbox({ photos, index, title, onChange, onClose }: Props) {
+export function Lightbox({ photos, initial, title, onChange, onClose }: Props) {
+  // the lightbox owns the index; the URL is a write-only mirror, so slow
+  // navigations can never rewind it mid key-repeat
+  const [index, setIndex] = useState(initial)
   const n = photos.length
   const p = photos[index]
-  // track the latest index in a ref so rapid key repeats don't read a stale value
-  const cur = useRef(index)
-  useEffect(() => void (cur.current = index), [index])
-  const go = useCallback(
-    (d: number) => {
-      cur.current = (cur.current + d + n) % n
-      onChange(cur.current)
-    },
-    [n, onChange],
-  )
+  const go = useCallback((d: number) => setIndex((i) => (i + d + n) % n), [n])
+  const first = useRef(true)
+  useEffect(() => {
+    if (first.current) return void (first.current = false)
+    onChange(index)
+  }, [index, onChange])
   const closeRef = useRef<HTMLButtonElement>(null)
   const touch = useRef<number | null>(null)
 

@@ -61,6 +61,17 @@ const SHOTS = process.env.SHOTS
     await page.getByText('Nothing here.').waitFor()
   })
 
+  await run('rapid keys on a slow CPU', { width: 1280, height: 800 }, async (page) => {
+    const cdp = await page.context().newCDPSession(page)
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 8 })
+    await page.goto(BASE + '/animals?p=1', { waitUntil: 'networkidle' })
+    for (let i = 0; i < 7; i++) await page.keyboard.press('ArrowRight', { delay: 5 })
+    await counter(page, '8 / 12')
+    for (let i = 0; i < 9; i++) await page.keyboard.press('ArrowLeft', { delay: 5 })
+    await counter(page, '11 / 12')
+    await page.waitForURL(/\?p=11$/)
+  })
+
   await run('mobile', { width: 390, height: 844 }, async (page) => {
     for (const path of ['/', '/animals']) {
       await page.goto(BASE + path, { waitUntil: 'networkidle' })
