@@ -21,7 +21,7 @@ const SHOTS = process.env.SHOTS
 
   await run('home', { width: 1440, height: 900 }, async (page) => {
     await page.goto(BASE + '/', { waitUntil: 'networkidle' })
-    assert.equal(await page.locator('#work li').count(), 9)
+    assert.equal(await page.locator('#work li').count(), 8)
     assert.equal(await page.getByText(/clients:/i).count(), 0)
     const sony = page.getByRole('link', { name: 'α Imaging Collective' })
     assert.equal(await sony.getAttribute('href'), 'https://alphauniverse.com/stories/the-alpha-imaging-collective/')

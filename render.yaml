@@ -10,6 +10,8 @@ projects:
             autoDeployTrigger: commit
             buildCommand: npm ci && npm run build
             staticPublishPath: dist
+            domains:
+              - zachallia.com # Render adds www.zachallia.com as a redirect to this
             headers:
               - path: /photos/*
                 name: Cache-Control
@@ -45,6 +47,9 @@ projects:
                 destination: /
               - type: redirect
                 source: /airbnb
+                destination: /
+              - type: redirect
+                source: /wedding
                 destination: /
               - type: redirect
                 source: /buick
