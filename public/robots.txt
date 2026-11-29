@@ -34,3 +34,5 @@ Disallow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://zachallia.com/sitemap.xml

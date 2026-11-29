@@ -48,6 +48,22 @@ const SHOTS = process.env.SHOTS
     assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noai, noimageai')
   })
 
+  await run('share tags + sitemap', { width: 800, height: 600 }, async (page) => {
+    for (const [path, title, img] of [['/', 'Zach Allia, Photographs', 'home'], ['/japan', 'Japan, Zach Allia', 'japan'], ['/tour', 'On Tour with Mike Posner, Zach Allia', 'tour']]) {
+      const res = await page.request.get(BASE + path, { maxRedirects: 0 })
+      assert.equal(res.status(), 200, `${path} status`)
+      const html = await res.text()
+      assert.ok(html.includes(`<title>${title}</title>`), `${path} title`)
+      assert.ok(html.includes(`property="og:image" content="https://zachallia.com/og/${img}.jpg"`), `${path} og:image`)
+      const og = await page.request.get(`${BASE}/og/${img}.jpg`)
+      assert.equal(og.headers()['content-type'], 'image/jpeg', `${img}.jpg type`)
+    }
+    const sm = await (await page.request.get(BASE + '/sitemap.xml')).text()
+    assert.equal((sm.match(/<url>/g) || []).length, 8)
+    assert.ok(sm.includes('<loc>https://zachallia.com/japan</loc>'))
+    assert.match(await (await page.request.get(BASE + '/robots.txt')).text(), /Sitemap: https:\/\/zachallia\.com\/sitemap\.xml/)
+  })
+
   await run('gallery + lightbox', { width: 1440, height: 900 }, async (page) => {
     await page.goto(BASE + '/japan', { waitUntil: 'networkidle' })
     assert.equal(await page.locator('h1').textContent(), 'Japan')
